@@ -1,16 +1,21 @@
 
 import './App.css';
-import {Link,Routes,Route} from 'react-router-dom'
+import {Link,Routes,Route,NavLink} from 'react-router-dom'
 import {Cart} from "./pages/Cart";
 import {Home} from "./pages/Home";
 import {About} from "./pages/About";
 
 function App() {
+    const getStyles=({isActive})=>{
+        return {
+            color: isActive ? 'red' : 'green'
+        }
+    }
   return (
     <div className="App">
-      <Link to="/">Home</Link> ||
-      <Link to="/cart">Cart</Link> ||
-      <Link to="/about">About</Link>
+      <NavLink to="/" style={getStyles}>Home</NavLink> ||
+      <NavLink to="/cart" style={getStyles}>Cart</NavLink> ||
+      <NavLink to="/about" style={getStyles}>About</NavLink>
 
       <Routes>
           <Route path="/" element={<Home/>} />
