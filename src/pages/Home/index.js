@@ -5,7 +5,6 @@ export const Home=()=>{
     function onNavigateToCart() {
         navigate("/cart");
     }
-
     return (
         <>
              <h1>This is Home Page</h1>
